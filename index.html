@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Yazın Tekrar!</title>
+        <style>
+            body{
+                background-image: url("hotrsm2.jpg");
+                background-size:cover;
+                margin: 0px;
+                margin-bottom: 0px;
+            }
+            #kont1{
+                height: 100vh;
+                position: fixed;
+                right: 0;
+                top: 0;
+                width: 210px;
+                padding-left: 10px;
+                background-color: black;
+            }
+            #btn{
+                cursor: pointer;
+width: 200px;
+height: 85px;
+font-size: 24px;
+font-style: italic;
+font-weight: 900;
+font-family:'Times New Roman', Times, serif;
+margin-bottom: 30px;
+border-radius: 20px;
+background-color: rgb(182, 182, 182);
+            }
+            #btn:hover{
+width: 202px;
+height: 87px;
+font-size: 25px;
+font-weight: 900;
+font-family:'Times New Roman', Times, serif;
+border-radius: 22px;
+background-color: rgb(138, 138, 138);
+transition: 0.1s;
+            }
+            #btn:focus{
+width: 200px;
+height: 85px;
+font-size: 26px;
+font-weight: 900;
+font-family:'Times New Roman', Times, serif;
+border-radius: 22px;
+background-color: rgb(255, 255, 255);
+transition: 0.3s;
+            }
+            #btn2{
+                cursor: pointer;
+width: 200px;
+height: 85px;
+font-size: 24px;
+font-style: italic;
+font-weight: 900;
+font-family:'Times New Roman', Times, serif;
+margin-bottom: 30px;
+border-radius: 20px;
+background-color: rgb(200, 0, 0);
+            }
+            #btn2:hover{
+width: 202px;
+height: 87px;
+font-size: 25px;
+font-weight: 900;
+font-family:'Times New Roman', Times, serif;
+border-radius: 22px;
+background-color: rgb(255, 0, 0);
+transition: 0.1s;
+            }
+            #btn2:focus{
+width: 200px;
+height: 85px;
+font-size: 26px;
+font-weight: 900;
+font-family:'Times New Roman', Times, serif;
+border-radius: 22px;
+background-color: rgb(255, 50, 0);
+transition: 0.3s;
+            }
+            #yazi{
+font-size: 12px;
+font-style: italic;
+font-family:'Times New Roman', Times, serif;
+color: azure;
+            }
+            #dersai{
+                display: none;
+                background-color: grey;
+                width: 100%;
+                min-height: 100vh;
+                max-height: 100%;
+                padding-top: 10%;
+            }
+            #dnmlr{
+                display: none;
+                background-color: rgb(199, 199, 199);
+                width: 100%;
+                min-height: 100vh;
+                max-height: 100%;
+                margin-top: 0;
+            }
+            #kna{
+                display: none;
+                background-color: rgb(199, 199, 199);
+                width: 100%;
+                min-height: 100vh;
+                max-height: 100%;
+                margin-top: 0;
+            }
+            #yzd{
+                display: none;
+                background-color: rgb(199, 199, 199);
+                width: 100%;
+                min-height: 100vh;
+                max-height: 100%;
+                margin-top: 0;
+            }
+            #krslm{
+margin-left: 80px;
+                font-size: 50px;
+font-style: italic;
+font-family:'Times New Roman', Times, serif;
+font-weight: 900;
+color: azure;
+            }
+            #cvp{
+                font-size: 30px;
+font-style: italic;
+font-family:'Times New Roman', Times, serif;
+font-weight: 900;
+color: azure;
+width: 100%;
+height: 100%;
+background-color: rgb(59, 59, 59);
+border-radius: 20px;
+            }
+            #sor{
+                font-size: 25px;
+font-style: italic;
+font-family:'Times New Roman', Times, serif;
+font-weight: 900;
+color: rgb(0, 0, 0);
+width: 300px;
+height: 30px;
+background-color: rgb(179, 179, 179);
+border-radius: 20px;
+            }
+            #gndr{
+font-size: 25px;
+font-style: italic;
+font-family:'Times New Roman', Times, serif;
+font-weight: 900;
+color: rgb(0, 0, 0);
+width: 100px;
+height: 30px;
+background-color: rgb(179, 179, 179);
+border-radius: 20px;
+            }
+            #noty{
+                width: 100%;
+                height: 400px;
+                min-width: 100%;
+                font-size: 25px;
+font-style: italic;
+font-family:'Times New Roman', Times, serif;
+font-weight: 900;
+color: rgb(0, 0, 0);
+background-color: rgb(233, 233, 233);
+border-radius: 15px;
+box-shadow: 5px 5px 5px;
+            }
+            #ntd{
+                display: none;
+                background-color: rgb(65, 65, 65);
+                width: 100%;
+                min-height: 100vh;
+                max-height: 100%;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="kont1">
+        <button id="btn" onclick="DNM()">Denemeler</button>
+        <button id="btn" onclick="AI()">Ders AI</button>
+        <button id="btn" onclick="KN()">Konu Anlatımı</button>
+        <button id="btn" onclick="YZ()">Yazı Değerlendir!</button>
+        <button id="btn" onclick="NT()">Not Defteri</button>
+        <p id="yazi">Denemeler yazan butona tıklarsanız sizi deneme çözmek için ayırdığımız sayfaya yönlendirir.Ordaki denemeleri çözerek gelişebilirsiniz ve yanlışlarınızı Ders AI ya sorarak hatalarınızı düzeltebilirsiniz. </p>
+        <p id="yazi">Ders AI sizin sorucağınız soruları takıldığıınız yerleri söyler ve size istediğiniz şekilde yardımcı olur.</p>
+        <p id="yazi">Konu Anlatımında 6. Sınıfa geçiş hakkında bilgiler alırsınız.</p>
+        <p id="yazi">Yazı Değerlendirde birkaç öneri verilir.</p>
+        </div>
+        <div id="dersai">
+<h1 id="krslm">Selam Ben DersAI</h1>
+<hr>
+<p id="cvp">Cevap: </p>
+<hr>
+<input type="text" id="sor"><button id="gndr" onclick="GNDR()">Gönder!</button>
+        </div>
+        <div id="dnmlr">
+            <h4 id="bd1">Bugünkü Durumun: Doğru: 0, Yanlış: 0 (hiç soru çözülmemiş.)</h4>
+<div id="a1">
+    <h4>Opak maddeler ışığı ***</h4>
+<p>Geçirmez</p><input type="radio" onclick="DR()"><br>
+<p>Geçirir</p><input type="radio" onclick="YN()"><br>
+<p>Bir kısmını geçirir</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a2">
+    <h4>Saydam maddeler ışığı ***</h4>
+<p>Geçirmez</p><input type="radio" onclick="YN()"><br>
+<p>Geçirir</p><input type="radio" onclick="DR()"><br>
+<p>Bir kısmını geçirir</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a3">
+    <h4>Yarı Saydam maddeler ışığı ***</h4>
+<p>Geçirmez</p><input type="radio" onclick="YN()"><br>
+<p>Bir Kısmını Geçirir</p><input type="radio" onclick="DR()"><br>
+<p>geçirir</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a4">
+    <h4>Sıvı maddeden katı maddeye geçmeye ne denir</h4>
+<p>Yoğuşma</p><input type="radio" onclick="YN()"><br>
+<p>Donma</p><input type="radio" onclick="DR()"><br>
+<p>Erime</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a5">
+    <h4>Dünyanın Uydusu ***'dır</h4>
+<p>Titan</p><input type="radio" onclick="YN()"><br>
+<p>Güneş</p><input type="radio" onclick="YN()"><br>
+<p>Ay</p><input type="radio" onclick="DR()"><br>
+</div>
+<div id="a6">
+    <h4>Eş Anlamlı Sözcüklere örnek verin.</h4>
+<p>Kara-Beyaz</p><input type="radio" onclick="YN()"><br>
+<p>Siyah-Al</p><input type="radio" onclick="YN()"><br>
+<p>Beyaz-Ak</p><input type="radio" onclick="DR()"><br>
+</div>
+<div id="a7">
+    <h4>Zıt Anlamlı sözcüklere örnek verin.</h4>
+<p>Kara-Beyaz</p><input type="radio" onclick="DR()"><br>
+<p>Siyah-Kara</p><input type="radio" onclick="YN()"><br>
+<p>Beyaz-Ak</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a8">
+    <h4>Sıfatlar **ın yerini alır.</h4>
+<p>Ad</p><input type="radio" onclick="DR()"><br>
+<p>Ben</p><input type="radio" onclick="YN()"><br>
+<p>Sen</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a9">
+    <h4>3² × (6-2) kaç eder.</h4>
+<p>35</p><input type="radio" onclick="YN()"><br>
+<p>36</p><input type="radio"onclick="DR()"><br>
+<p>37</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a10">
+    <h4>10? = 10.Bunun için 10'un üstüne hangi sayı gelmelidir?</h4>
+<p>0</p><input type="radio" onclick="YN()"><br>
+<p>1</p><input type="radio"onclick="DR()"><br>
+<p>10</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a11">
+    <h4>Kaç Ülülazam Peygamber vardır?</h4>
+<p>3</p><input type="radio" onclick="YN()"><br>
+<p>5</p><input type="radio"onclick="DR()"><br>
+<p>7</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a12">
+    <h4>Allah (c.c.)'nün İhlas suresinde geçen 2 ismini say.</h4>
+<p>Ehad, Rahman</p><input type="radio" onclick="YN()"><br>
+<p>Ehad, Samed</p><input type="radio"onclick="DR()"><br>
+<p>Rahman, Kebir</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a13">
+    <h4>Demokrasinin cumhuriyetten farkı nedir.</h4>
+<p>Demokrasi sadece yönetim biçimidir</p><input type="radio" onclick="YN()"><br>
+<p>Demokrasi yaşam biçimidirde</p><input type="radio"onclick="DR()"><br>
+<p>Demokrasi ile cumhuriyet aynıdır.</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a14">
+    <h4>Hangisi temel haktır?</h4>
+<p>Sınıf Başkanı olma similatör oynamak.</p><input type="radio" onclick="YN()"><br>
+<p>Ödev yapmak.</p><input type="radio" onclick="YN()"><br>
+<p>Yaşamak.</p><input type="radio"onclick="DR()"><br>
+</div>
+<div id="a15">
+    <h4>Bir Dikdörtgenin Kısa kenarı 4cm uzun kenarı ise 5cm'dir.<b>Buna Göre Çevresi Kaç santimetredir?</b></h4>
+<p>16cm</p><input type="radio" onclick="YN()"><br>
+<p>20cm</p><input type="radio" onclick="YN()"><br>
+<p>18cm</p><input type="radio"onclick="DR()"><br>
+</div>
+<div id="a16">
+    <h4>Bir Dikdörtgenin Kısa kenarı 4cm uzun kenarı ise 5cm'dir.<b>Buna Göre Alanı Kaç santimetredir?</b></h4>
+<p>22cm</p><input type="radio" onclick="YN()"><br>
+<p>18cm</p><input type="radio" onclick="YN()"><br>
+<p>20cm</p><input type="radio"onclick="DR()"><br>
+</div>
+<div id="a17">
+    <h4>Kervansaray Nedir?</h4>
+<p>Padişahın Sarayıdır</p><input type="radio" onclick="YN()"><br>
+<p>Çarşıdır</p><input type="radio" onclick="YN()"><br>
+<p>Yolcuların İhtiyaçlarını karşılayan yapıdır.</p><input type="radio"onclick="DR()"><br>
+</div>
+<div id="a18">
+    <h4>Hangi işlem yanlıştır?</h4>
+<p>(18² - 4) + 5³ = 427.</p><input type="radio"onclick="DR()"><br>
+<p>5³ + 2² = 129</p><input type="radio" onclick="YN()"><br>
+<p>(10² × 5) + (20 + 10) = 530</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a19">
+    <h4>Cüz nedir?</h4>
+<p>Kuran'ın 20 sayfası</p><input type="radio"onclick="DR()"><br>
+<p>Kuran'ın 30 sayfası</p><input type="radio" onclick="YN()"><br>
+<p>Kuran'ın 5 sayfası</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a20">
+    <h4>Hangi Maddeler Işığı geçirmez?</h4>
+<p>Taş</p><input type="radio"onclick="DR()"><br>
+<p>Yağlı Kağıt</p><input type="radio" onclick="YN()"><br>
+<p>Perde</p><input type="radio" onclick="YN()"><br>
+<p>Metal</p><input type="radio"onclick="DR()"><br>
+<p>Cam</p><input type="radio" onclick="YN()"><br>
+<p>Tül</p><input type="radio" onclick="YN()"><br>
+<p>Su</p><input type="radio" onclick="YN()"><br>
+<p>Tahta</p><input type="radio"onclick="DR()"><br>
+<p>Hava</p><input type="radio" onclick="YN()"><br>
+</div>
+<div id="a21">
+    <h4>(√25 × 5²) × 2²</h4>
+<input type="number" id="au1"><button onclick="GNDR2()">Gönder</button>
+</div>
+<p id="puan1">Puanın: 0</p>
+        </div>
+        <div id="kna">
+            <h3>5. Sınıftan 6. Sınıfa geçiş videoları (Tonguç)</h3> <hr>
+<a href="https://www.youtube.com/watch?v=ZSNlrWINpLI&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV">1. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=2">2. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=3">3. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=4">4. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=5">5. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=6">6. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=7">7. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=8">8. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=9">9. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=10">10. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=11">11. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=12">12. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=13">13. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=14">14. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=15">15. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=16">16. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=17">17. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=18">18. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=19">19. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=20">20. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=21">21. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=22">22. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=23">23. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=24">24. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=25">25. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=26">26. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=27">27. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=28">28. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=29">29. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=30">30. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=31">31. Video</a><br>
+<a href="https://www.youtube.com/watch?v=mp7BvkD3szU&list=PLKv4_2b0wypXtiGAaJva70L06q62d54FV&index=32">32. Video</a> <hr>
+<h3>6. Sınıf Konuları: </h3>
+
+<table border="1">
+    <tr>
+        <th>Türkçe</th>
+        <th>Matematik</th>
+        <th>Din Kültürü</th>
+        <th>Sosyal Bilgiler</th>
+        <th>Fen Bilimleri</th>
+    </tr>
+    <tr>
+        <td>Sözcükte/Cümlede/Parçada Anlam</td>
+        <td>Asal Sayılar ve Asal Çarpanlar</td>
+        <td>Şimdiki Konuların Bazıları</td>
+        <td>Şimdiki Konuların Bazıları</td>
+        <td>Şimdiki Konuların Bazıları</td>
+    </tr>
+    <tr>
+        <td>Tablo, Grafik ve Görsel Yorumlama</td>
+        <td>Bilinmeyen Nicelikler</td>
+    </tr>
+    <tr>
+        <td>Metin Türleri</td>
+        <td>Cebirsel İfadeler</td>
+    </tr>
+    <tr>
+        <td>Söz Sanatları</td>
+        <td>Şimdiki konuların bazıları.</td>
+    </tr>
+    <tr>
+        <td>Ek,Kök ve Sözcük yapısı</td>
+    </tr>
+</table>
+<hr>
+<h3>6. Sınıf Konularının Özeti: </h3><br>
+<h4>Matematik</h4><hr>
+<h5>Köklü Sayılar: </h5>
+<p>Köklü Sayılar Üslü Sayıların tam tersidir.Yani köklü sayılar herhangi bir sayının kendi kendiyle çarpışması sonucunda elde edilir.Köklü sayılar çoğu zaman "<u>√</u>" işareti ile gösterilir.Örneğin: <br> √36 <br> 6×6=36 <br> Sonuç:6 çünkü 36 sayısı 6 sayısının kendisiyle çarpma işlemi uygulanınca çıkıyor.</p>
+<br>
+<h5>Asal Sayılar: </h5>
+<p>Asal Sayılar 1 ve kendisi hariç hiçbir sayı ile kalansız bölünemeyen sayılardır.Asal Sayılar şunlardır: <br> 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97 <br> 91 ilk başta asal sayı gibi gözüksede 7×13'tür.</p><br>
+<h5>Cebirsel İfadeler: </h5>
+<p>Cebirsel ifadeler sayının yerine bir harf koyar.örneğin: <br> Soru:(x + √36) + 3 <br> Bilgi: 12 + x = 15 <br> İşlem: <br> 15-12=3 yani x=3 <br> √36 = 6 önceki konularda söyledik <br> 3 + 6=9 <br> 9 + 3=12 <br> Cevap:12</p><br>
+<h4>Fen Bilimleri:</h4><hr>
+<h5>Ses ve özellikleri: </h5>
+<p>Ses, ortamdaki taneciklerin titreşimiyle oluşan ve dalgalar halinde yayılan bir enerji türüdür.Sesin oluşması için bir titreşime ihtiyacı vardır.Madde olmayan ortamda ses yayılmaz mesela o yüzden uzayda ses yayılmaz.</p><br>
+<h4>Sosyal Bilgiler: </h4><hr>
+<h5>Tarihe Yolculuk: </h5>
+<p>Bu konuda ilk türk devletlerinden bahsedecekler.Bunlar: <br>İlk dönem türk devletlerinden; Asya Hun Devleti,Göktürkler,Uygurlar <br> Talas savaşı:Türklerin müslüman olduğu savaş <br> İlk Türk-İslam devletleri:Gazneliler,Karahanlılar vb. <br> Malazgirt Muharrebesi (1071) <br> Bu konular olucak biraz yanlış anlattım af buyurun .d</p><br>
+        </div>
+        <div id="yzd">
+<h3>Eğer Yazı Nasıl Değerlendiririm diyorsan.Birkaç Öneri: </h3>
+<br>
+<ul>
+    <li>6. Sınıf için iyi bir şekilde hazırlan!</li>
+    <li>5. Sınıftaki konuları tekrar çalış ki unutma.</li>
+    <li>Yeni bir hobi edin.</li>
+    <li>Yazılımcılık Öğren.</li>
+    <li>Spor Yap.</li>
+    <li>Müzeye/Şehirdışına git! (yurtdışı diyemedim paramız yetmez .d)</li>
+    <li>3D Öğren!</li>
+    <li>Köyünde Köylülerle Röportaj yap! (öneriye bak başka yerde olmaz .d)</li>
+    <li><a href="https://turkum-webci.github.io/snfbsknsim7">Sınıf Başkanı Olma Similatör 7. Sürümde</a> Dünya Rekoru kır!</li>
+    <li>Tatil Yap!</li>
+    <li>Kursa git!</li>
+    <li>Yada hiçbirini yapma boş boş telefonla oyna.</li>
+</ul>
+<p>6. Sınıf İçin Hazırlanacaksan Konu Anlatımına gir.</p>
+<p>Yazılımcılık öğreneceksen <a href="https://turkum-webci.github.io/Albarmaja_Disce">Buraya</a> Tıkla</p>
+<p>3D Öğreneceksen Blender uygulamasını indir.</p>
+        </div>
+        <div id="ntd">
+            <textarea name="" id="noty"></textarea>
+            <button id="btn" onclick="KYDT()">Kaydet</button>
+                        <button onclick="SL()" id="btn2">Tüm Kayıtları Sil</button>
+                        <h3 id="yazi" style="font-size: 24px;margin:0;">Kayıtlılar:</h3>
+                        <hr>
+            <div id="kytnt"></div>
+        </div>
+        <script>
+            var gcds = 0;
+            var gcys = 0;
+            var yiss = 0;
+            var oo = parseInt(localStorage.getItem("oo")) || 0;
+            var kydtkc = 0;
+            window.onload = function(){
+    p2 = localStorage.getItem("p2") || "";
+    console.log(p2);
+    var mvct = parseInt(localStorage.getItem("oo")) || 0;
+    for (var i = 0;i < mvct; i++){
+        var ea1 = "yazi" + i;
+        var ey1 = localStorage.getItem(ea1);
+        if(ea1 !== null){
+            kydtkc++;
+            var o = document.createElement("button");
+            o.textContent = "Kayıt (" + kydtkc + ")";
+            document.getElementById("kytnt").appendChild(o);
+o.addEventListener("click", function(){
+    var blrckyz = localStorage.getItem(ea1) || "";
+    document.getElementById("noty").value = blrckyz;
+});
+        }
+    }
+        }
+function KYDT(){
+    kydtkc++;
+    var yz = document.getElementById("noty").value;
+var o = document.createElement("button");
+o.textContent = "Kayıt (" + kydtkc + ")";
+document.getElementById("kytnt").appendChild(o);
+var guan1 = "yazi" + oo;
+localStorage.setItem(guan1, yz);
+oo++;
+localStorage.setItem("oo", oo);
+o.addEventListener("click", function(){
+    var blrckyz = localStorage.getItem(guan1) || "";
+    document.getElementById("noty").value = blrckyz;
+});
+}
+function SL(){
+    localStorage.clear();
+                oo = 0;
+            document.getElementById("kytnt").innerHTML ="";
+}
+            var p3 = "";
+            var p2 = localStorage.getItem("p2");
+            var puan = 0;
+            function AI(){
+                document.getElementById("dersai").style.display = "block";
+                document.getElementById("dnmlr").style.display = "none";
+                document.getElementById("ntd").style.display = "none";
+                document.getElementById("yzd").style.display = "none";
+                document.getElementById("kna").style.display = "none";
+            }
+            function KN(){
+                document.getElementById("kna").style.display = "block";
+                document.getElementById("dnmlr").style.display = "none";
+                document.getElementById("ntd").style.display = "none";
+                document.getElementById("yzd").style.display = "none";
+                document.getElementById("dersai").style.display = "none";
+            }
+            function YZ(){
+                document.getElementById("kna").style.display = "none";
+                document.getElementById("dnmlr").style.display = "none";
+                document.getElementById("yzd").style.display = "block";
+                document.getElementById("ntd").style.display = "none";
+                document.getElementById("dersai").style.display = "none";
+            }
+            function NT(){
+                document.getElementById("kna").style.display = "none";
+                document.getElementById("dnmlr").style.display = "none";
+                document.getElementById("yzd").style.display = "none";
+                document.getElementById("ntd").style.display = "block";
+                document.getElementById("dersai").style.display = "none";
+            }
+            function DNM(){
+                document.getElementById("a1").style.display = "none";
+                document.getElementById("ntd").style.display = "none";
+                document.getElementById("a2").style.display = "none";
+                document.getElementById("a3").style.display = "none";
+                document.getElementById("yzd").style.display = "none";
+                document.getElementById("a4").style.display = "none";
+                document.getElementById("a5").style.display = "none";
+                document.getElementById("kna").style.display = "none";
+                document.getElementById("a6").style.display = "none";
+                document.getElementById("a7").style.display = "none";
+                document.getElementById("a8").style.display = "none";
+                document.getElementById("a9").style.display = "none";
+                document.getElementById("a10").style.display = "none";
+                document.getElementById("a11").style.display = "none";
+                document.getElementById("a12").style.display = "none";
+                document.getElementById("a13").style.display = "none";
+                document.getElementById("a14").style.display = "none";
+                document.getElementById("a15").style.display = "none";
+                document.getElementById("a16").style.display = "none";
+                document.getElementById("a17").style.display = "none";
+                document.getElementById("a18").style.display = "none";
+                document.getElementById("a19").style.display = "none";
+                document.getElementById("a20").style.display = "none";
+                document.getElementById("a21").style.display = "none";
+                document.getElementById("dnmlr").querySelectorAll('input[type="radio"]').forEach(radio =>{
+radio.checked = false;
+                });
+                document.getElementById("dnmlr").style.display = "block";
+                document.getElementById("dersai").style.display = "none";
+                for(var kkd = 0;kkd < 6;kkd ++){
+                var rndm = Math.floor(Math.random()* 22);
+                document.getElementById("a" + rndm).style.display = "block";
+                }
+            }
+            function GNDR2(){
+                var czm = (5 * 25) * 4;
+                if(document.getElementById("au1").value == czm){
+DR();
+                }
+            }
+            function DR(){
+                gcds += 1;
+                puan += 1;
+                document.getElementById("puan1").textContent = puan;
+                if(gcds + gcys >= 100){
+                if(gcds >= (gcys * 10)){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların büyük bir çoğunluğu doğru ve çok soru çözdün.tebrik ederim.";
+                }
+                else if(gcds >= (gcys * 4)){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların çoğu doğru ve çok soru çözdün.";
+                }
+                else if(gcds >= gcys){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların bir kısmı doğru bir kısmı yanlış.çok soru çözdün ancak biraz daha çalışmalısın.";
+                }
+                else if(gcds < gcys){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların çoğu yanlış daha çok konu anlatımında çalış.";
+                }
+            }
+                else if(gcds + gcys >= 50){
+                if(gcds >= (gcys * 10)){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların büyük bir çoğunluğu doğru ve yeterli soru çözdün.";
+                }
+                else if(gcds >= (gcys * 4)){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların çoğu doğru ve yeterli soru çözdün.";
+                }
+                else if(gcds >= gcys){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların bir kısmı doğru bir kısmı yanlış.ve daha yeterli soru çözsende daha çok çalışmalısın.";
+                }
+                else if(gcds < gcys){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların çoğu yanlış daha çok konu anlatımında çalış.";
+                }
+            }
+                else if(gcds + gcys >= 20){
+                if(gcds >= (gcys * 10)){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların büyük bir çoğunluğu doğru ancak daha çok soru çözmelisin.";
+                }
+                else if(gcds >= (gcys * 4)){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların çoğu doğru ancak daha çok soru çözmelisin.";
+                }
+                else if(gcds >= gcys){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların bir kısmı doğru bir kısmı yanlış.ve daha çok soru çözmelisin.";
+                }
+                else if(gcds < gcys){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların çoğu yanlış daha çok soru çözmelisin.";
+                }
+            }
+            else if(gcds + gcys >= 1){
+                if(gcds >= (gcys * 10)){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların büyük bir çoğunluğu doğru ancak daha çok soru çözmelisin.";
+                }
+                else if(gcds >= (gcys * 4)){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların çoğu doğru ancak daha çok soru çözmelisin.";
+                }
+                else if(gcds >= gcys){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların bir kısmı doğru bir kısmı yanlış.ve daha çok soru çözmelisin.";
+                }
+                else if(gcds < gcys){
+                    document.getElementById("bd1").textContent = "Bugünkü Durumun: Doğru: " + gcds + ",Yanlış: " + gcys + " Çözdüğün soruların çoğu yanlış daha çok soru çözmelisin.";
+                }
+            }
+        }
+            function YN(){
+                gcys += 1;
+                yiss += 1;
+                if(yiss >= 3){
+                    yiss = 0;
+puan -= 1;
+                document.getElementById("puan1").textContent = puan;
+                }
+            }
+            async function GNDR(){
+var sor = document.getElementById("sor").value.toLowerCase();
+
+                var srjson = await fetch("soru2.json");
+                var vrtbn = await srjson.json();
+
+                var bldmcvp = vrtbn.find(item => item.prompt.toLowerCase().includes(sor));
+                if(bldmcvp){
+                    document.getElementById("cvp").textContent = "Cevap: " + bldmcvp.response;
+                }
+                else{
+                    document.getElementById("cvp").textContent = "Cevap: Bilmiyorum maalesef ki.";
+                        var blnmyn = localStorage.getItem("gcms") || "";
+var yvr = blnmyn + " | " + sor;
+localStorage.setItem(blnmyn, yvr);
+console.log(yvr);
+        }
+        if(sor == "arkaplan.renk:yeşil"){
+                document.getElementById("dersai").style.backgroundColor = "green";
+            }
+            else if(sor == "arkaplan.renk:kırmızı"){
+                document.getElementById("dersai").style.backgroundColor = "red";
+            }
+            else if(sor == "arkaplan.renk:mavi"){
+                document.getElementById("dersai").style.backgroundColor = "blue";
+            }
+            else if(sor == "font.tip:segoeui"){
+                document.getElementById("dersai").style.fontFamily = "Segoe UI";
+            }
+            else if(sor == "sayfa.yenile()"){
+                window.location.href = location.href;
+            }
+            else if(sor == "git:deneme"){
+                DNM();
+            }
+            else if(sor == "git:konu_anlatımı"){
+                KN();
+            }
+            else if(sor == "bilinmeyenyazilar.indir()"){
+                INDR();
+            }
+            }
+            document.addEventListener("keydown", function(e){
+                if(e.altKey && e.key == "s"){
+                    INDR();
+                }
+                function INDR(){
+                    var blnmynsrlr = localStorage.getItem("gcms") || "Niye yükledin ki?!?!?!";
+var blob = new Blob([blnmynsrlr], {type: "text/plain"});
+var indr = document.createElement("a");
+indr.href = window.URL.createObjectURL(blob);
+indr.download = "bilinmeyen_sorular_lütfen_hocanıza_atınız.txt";
+indr.click();
+                }
+            });
+        </script>
+    </body>
+</html>
